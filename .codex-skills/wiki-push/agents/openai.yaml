@@ -1,0 +1,4 @@
+interface:
+  display_name: "Wiki Push"
+  short_description: "프로젝트 지식을 LLM Wiki에 스냅샷으로 저장"
+  default_prompt: "Use $wiki-push to capture this project as a durable LLM Wiki snapshot."

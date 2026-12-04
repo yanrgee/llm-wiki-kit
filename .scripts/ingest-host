@@ -1,0 +1,5 @@
+# ingest 담당 기기 ID — 이 기기에서만 wiki-ingest.sh 가 ingest 한다 (.docs/operations.md 「담당 기기 가드」).
+# 재는 법: 맥 ioreg -rd1 -c IOPlatformExpertDevice | awk -F'"' '/IOPlatformUUID/{print $4}'  ·  리눅스 cat /etc/machine-id  ·  윈도우(PowerShell) (Get-ItemProperty HKLM:\SOFTWARE\Microsoft\Cryptography).MachineGuid
+# 형식: 주석 아닌 줄에 ID 하나만 — 위 명령 출력 그대로(대소문자 유지), 같은 줄 뒤에 주석을 붙이지 않는다(붙으면 다른 값이 되어 막힌다).
+# 바꿀 때: 옛 담당 기기의 스케줄을 먼저 내리고, 이 값을 새 기기 ID 로 고쳐 커밋·푸시한 뒤 새 기기 스케줄을 올린다.
+# ID 를 아직 안 적었으면 ingest 는 돌지 않는다.

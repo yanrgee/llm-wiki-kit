@@ -1,0 +1,2 @@
+# 모든 기기에서 텍스트는 LF — ingest 의 grep 기반 dedup 이 CRLF 에 흔들리지 않게 (.docs/operations.md 「줄바꿈」)
+* text=auto eol=lf

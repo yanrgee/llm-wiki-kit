@@ -1,0 +1,4 @@
+interface:
+  display_name: "Wiki Push Source"
+  short_description: "레포와 무관한 지식을 LLM Wiki에 소스로 저장"
+  default_prompt: "Use $wiki-push-source to deposit this knowledge as a LLM Wiki source."

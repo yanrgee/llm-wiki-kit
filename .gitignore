@@ -1,0 +1,30 @@
+# ingest 실행 상태 — 기기마다 다르다
+.state/
+**/.omc/
+
+# Obsidian 기기별 상태
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# OS·편집기
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+*.bak
+
+# Claude Code 로컬 설정
+.claude/settings.local.json
+
+# 바이너리 원본은 git 에 넣지 않는다 — 다른 기기로 넘어가지 않으니 담당 기기의 sources/ 에 직접 둔다
+sources/**/*.pdf
+sources/**/*.pptx
+sources/**/*.ppt
+sources/**/*.xlsx
+sources/**/*.xls
+sources/**/*.docx
+sources/**/*.doc
+sources/**/*.hwp
+sources/**/*.hwpx
+sources/**/*.zip
