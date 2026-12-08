@@ -46,12 +46,21 @@ flowchart LR
 
 필요한 것: 담당 기기(맥 또는 윈도우) 한 대, [Claude Code](https://claude.com/claude-code) 로그인, git, python3와 `pyyaml`, `wiki-ask`용 ripgrep(`rg`). Obsidian은 선택 사항입니다.
 
+**위키 폴더 위치를 먼저 정하세요.** 기본값은 맥 `~/llm-wiki`, 윈도우는 예시로 `D:\llm-wiki`를 씁니다. 다른 곳에 두려면 아래 명령의 경로를 **모두** 같은 값으로 바꾸고, 환경변수 `LLM_WIKI`에 그 경로를 넣으세요. 스크립트와 스킬은 `LLM_WIKI`가 없으면 `~/llm-wiki`를 찾습니다. 경로가 한 곳이라도 어긋나면 ingest가 없는 폴더를 보거나 스킬이 위키를 못 찾습니다.
+
+| 어디 | 맥 | 윈도우 |
+| --- | --- | --- |
+| 받는 위치 | 1단계 `WIKI=` 한 줄 | 1단계 `git clone`·`cd` |
+| 자동 ingest 등록 | 3단계는 `$WIKI`를 그대로 씁니다 | 3단계 `-WikiDir` |
+| `LLM_WIKI` (기본 위치가 아닐 때) | `~/.zshrc`에 `export LLM_WIKI=...` | 3단계 등록 스크립트가 사용자 환경변수로 넣습니다 |
+
 ### 맥
 
 ```bash
 # 1. 받아서 본인의 비공개 레포로 옮깁니다
-git clone https://github.com/yanrgee/llm-wiki-kit ~/llm-wiki
-cd ~/llm-wiki
+WIKI="$HOME/llm-wiki"     # 다른 위치에 두려면 여기만 바꾸고, 그 경로를 LLM_WIKI 로도 설정합니다
+git clone https://github.com/yanrgee/llm-wiki-kit "$WIKI"
+cd "$WIKI"
 git remote set-url origin <본인의 비공개 레포 주소>
 git push -u origin main
 
@@ -62,7 +71,7 @@ git add .scripts/ingest-host && git commit -m "ingest: 담당 기기 지정" && 
 # 3. 자동 ingest를 켭니다
 mkdir -p ~/Library/LaunchAgents
 PLIST=~/Library/LaunchAgents/com.example.llm-wiki-ingest.plist
-sed -e "s#__WIKI__#$HOME/llm-wiki#g" -e "s#__HOME__#$HOME#g" \
+sed -e "s#__WIKI__#$WIKI#g" -e "s#__HOME__#$HOME#g" \
   .scripts/launchd/com.example.llm-wiki-ingest.plist > "$PLIST"
 launchctl bootstrap "gui/$(id -u)" "$PLIST"
 
@@ -87,7 +96,7 @@ git push -u origin main
 (Get-ItemProperty HKLM:\SOFTWARE\Microsoft\Cryptography).MachineGuid | Add-Content .scripts\ingest-host
 git add .scripts/ingest-host; git commit -m "ingest: 담당 기기 지정"; git push
 
-# 3. 자동 ingest를 켭니다
+# 3. 자동 ingest를 켭니다 — -WikiDir 는 1단계와 같은 경로여야 합니다
 powershell -ExecutionPolicy Bypass -File .scripts\windows\register-ingest-task.ps1 -WikiDir D:\llm-wiki
 
 # 4. 소스를 하나 넣고 로그를 확인합니다
